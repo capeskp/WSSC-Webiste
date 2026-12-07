@@ -30,6 +30,24 @@ collections:
               - { label: "End (MM-DD)", name: "end", widget: "string", pattern: ["^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "Use MM-DD, e.g. 01-06"] }
               - { label: "Switched on", name: "enabled", widget: "boolean", default: true }
 
+  - name: "donations"
+    label: "Donations appeal"
+    files:
+      - name: "donations"
+        label: "Donations appeal"
+        file: "src/_data/donations.json"
+        fields:
+          - { label: "Show the appeal on the website", name: "enabled", widget: "boolean", hint: "Also needs the Stripe payment link below before it appears." }
+          - { label: "Menu label", name: "navLabel", widget: "string" }
+          - { label: "Small heading", name: "eyebrow", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Intro text", name: "intro", widget: "text" }
+          - { label: "Small print", name: "small", widget: "text" }
+          - { label: "Button text", name: "buttonText", widget: "string" }
+          - { label: "Stripe payment link", name: "paymentLink", widget: "string", required: false, hint: "Starts https://donate.stripe.com/ or https://buy.stripe.com/", pattern: ["^$|^https://(donate|buy)\\.stripe\\.com/.+", "Must be a Stripe payment link"] }
+          - { label: "Target (£)", name: "target", widget: "number", value_type: "int", min: 0, hint: "Set to 0 to show the total with no target." }
+          - { label: "Show running total", name: "showTotal", widget: "boolean" }
+
   - name: "site"
     label: "Site settings (nav, hero)"
     files:

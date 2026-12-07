@@ -1364,3 +1364,27 @@ html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-gre
   .ny-year, .ny-happy{animation:none; background-position:30% 0;}
   .ny-spark, .ny-glit{animation:none; opacity:.85; transform:translate(-50%,-50%);}
 }
+
+/* ===== Donations appeal ===== */
+.donate{padding:56px 0;}
+.donate-card{position:relative; max-width:760px; margin:0 auto; padding:34px 36px 28px; background:var(--felt); color:var(--chalk);
+  border:2px solid var(--brass); border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.18); overflow:hidden;}
+.donate-card .eyebrow{color:#DDB867;}
+.donate-card h2.section-title{color:var(--chalk); max-width:none; margin-bottom:14px;}
+.donate-intro{font-family:'Lora',serif; font-size:18px; line-height:1.6; margin:0 0 20px; color:var(--chalk);}
+.donate-total{margin:0 0 22px;}
+.donate-total[hidden]{display:none;}
+.donate-raised{margin:0 0 8px; font-family:'Oswald',sans-serif; font-size:17px; letter-spacing:.02em; color:#F3EFE4;}
+.donate-raised strong{font-size:34px; color:#F8E7B0; margin-right:4px; text-shadow:0 0 8px rgba(242,193,78,.45);}
+.donate-bar{height:16px; border-radius:10px; background:rgba(255,255,255,.12); border:1px solid rgba(242,193,78,.45); overflow:hidden;}
+.donate-bar span{display:block; height:100%; width:0; border-radius:10px; transition:width 1.2s ease;
+  background:linear-gradient(100deg,#B8862B 0%,#F2C14E 30%,#FFF6D6 45%,#F2C14E 60%,#B8862B 100%); background-size:250% 100%;
+  animation:nyShimmer 3.2s linear infinite; box-shadow:0 0 10px rgba(242,193,78,.6);}
+.donate-count{margin:8px 0 0; font-size:14px; color:#E9D9A6;}
+.donate-btn{font-size:17px; padding:15px 34px; box-shadow:0 0 0 0 rgba(242,193,78,.6); animation:donatePulse 2.6s ease-in-out infinite;}
+.donate-btn:hover, .donate-btn:focus-visible{filter:brightness(1.08);}
+.donate-secure{margin:14px 0 0; font-size:14px; color:#E9D9A6;}
+.donate-small{margin:12px 0 0; padding-top:12px; border-top:1px solid rgba(242,193,78,.3); font-size:13px; line-height:1.55; color:#D9D3C2;}
+@keyframes donatePulse{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.55);} 50%{box-shadow:0 0 0 9px rgba(242,193,78,0);}}
+@media (max-width:600px){ .donate-card{padding:26px 20px 22px;} .donate-intro{font-size:16px;} .donate-btn{display:block; text-align:center;} }
+@media (prefers-reduced-motion: reduce){ .donate-btn, .donate-bar span{animation:none;} }

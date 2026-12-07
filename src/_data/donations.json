@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "navLabel": "Donate",
+  "eyebrow": "Christmas appeal",
+  "title": "Help local families this Christmas",
+  "intro": "Times are hard for some families in and around Watlington. The club is collecting donations to help local families in need, and every gift, large or small, makes a difference.",
+  "small": "Watlington Sports & Social Club is a members' club, not a registered charity, so Gift Aid can't be claimed. Donations are kept separate from club funds and passed on to local families in need, less the card provider's small processing fee. The committee will post an update here on how the money was used.",
+  "buttonText": "Donate now",
+  "paymentLink": "",
+  "target": 500,
+  "showTotal": true
+}

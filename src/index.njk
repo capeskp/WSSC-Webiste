@@ -33,6 +33,7 @@
       <a href="#about">About</a>
       <a href="#whats-on">What's on</a>
       <a href="#membership">Membership</a>
+      {% if donations.enabled and donations.paymentLink %}<a href="#donate">{{ donations.navLabel }}</a>{% endif %}
       <a href="#price-list">Price list</a>
       <a href="#blog">Club News</a>
       <a href="#members-say">Members say</a>
@@ -102,6 +103,49 @@
 </div>
   </div>
 </header>
+
+{% if donations.enabled and donations.paymentLink %}
+<section id="donate" class="donate">
+  <div class="wrap">
+    <div class="donate-card">
+      <div class="donate-text">
+        <p class="eyebrow">{{ donations.eyebrow }}</p>
+        <h2 class="section-title">{{ donations.title }}</h2>
+        <p class="donate-intro">{{ donations.intro }}</p>
+        {% if donations.showTotal %}
+        <div class="donate-total" id="donateTotal" data-target="{{ donations.target }}" hidden>
+          <p class="donate-raised"><strong id="donateRaised">£0</strong> raised<span id="donateOf"> of £{{ donations.target }}</span></p>
+          <div class="donate-bar" role="progressbar" aria-label="Amount raised" aria-valuemin="0" aria-valuemax="{{ donations.target }}" aria-valuenow="0" id="donateBar"><span id="donateFill"></span></div>
+          <p class="donate-count" id="donateCount"></p>
+        </div>
+        {% endif %}
+        <a class="btn btn-brass donate-btn" href="{{ donations.paymentLink }}" target="_blank" rel="noopener">{{ donations.buttonText }} <span aria-hidden="true">&rarr;</span></a>
+        <p class="donate-secure">Secure card, Apple Pay and Google Pay payments by Stripe. The club never sees your card details.</p>
+        <p class="donate-small">{{ donations.small }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% if donations.showTotal %}
+<script>
+(function(){
+  var box=document.getElementById('donateTotal'); if(!box || !window.fetch) return;
+  var target=parseFloat(box.getAttribute('data-target'))||0;
+  fetch('/.netlify/functions/donation-total').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d || !d.configured || d.error) return;
+    var fmt=function(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+    document.getElementById('donateRaised').textContent=fmt(d.total);
+    if(!target) document.getElementById('donateOf').hidden=true;
+    var pct=target?Math.min(100,d.total/target*100):100;
+    document.getElementById('donateFill').style.width=Math.max(pct,d.total>0?3:0)+'%';
+    var bar=document.getElementById('donateBar'); bar.setAttribute('aria-valuenow',d.total);
+    document.getElementById('donateCount').textContent = d.count ? ('from '+d.count+' donation'+(d.count===1?'':'s')+' – thank you!') : 'Be the first to donate!';
+    box.hidden=false;
+  }).catch(function(){});
+})();
+</script>
+{% endif %}
+{% endif %}
 
 <section id="about">
   <div class="wrap">
