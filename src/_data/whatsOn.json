@@ -61,6 +61,14 @@
       "title": "Christmas Draw and Band",
       "eventDate": "2026-12-19",
       "description": "Sat 19th Dec. Christmas draw and band."
+    },
+    {
+      "badge": "/assets/img/new-years-eve-2026-optimised.webp",
+      "dateLabel": "31 Dec",
+      "title": "New Year's Eve Celebration",
+      "eventDate": "2026-12-31",
+      "startTime": "19:00",
+      "description": "Thu 31st Dec, from 7pm. Members only — £5.00 per person. Tickets on sale now; limited spaces, no ticket = no entry."
     }
   ]
 }
