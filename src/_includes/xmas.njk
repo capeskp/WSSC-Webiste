@@ -105,3 +105,33 @@
   setTimeout(next, rnd(5000,10000));
 })();
 </script>
+
+<script>
+/* New Year countdown in the crest – only while the Christmas theme is on */
+(function(){
+  function start(){
+    var box=document.getElementById('nyCount');
+    if(!box || !document.documentElement.classList.contains('xmas')) return;
+    box.hidden=false; document.documentElement.classList.add('ny-on');
+    var D=document.getElementById('nyD'),DL=document.getElementById('nyDL'),H=document.getElementById('nyH'),M=document.getElementById('nyM'),S=document.getElementById('nyS');
+    var run=box.querySelector('.ny-run'), happy=document.getElementById('nyHappy');
+    var now=new Date();
+    var year = now.getMonth()===11 ? now.getFullYear()+1 : now.getFullYear();
+    document.getElementById('nyYear').textContent=year;
+    document.getElementById('nyYear2').textContent=year;
+    box.setAttribute('aria-label','Countdown to '+year);
+    var target=new Date(year,0,1,0,0,0).getTime();
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var ms=target-Date.now();
+      if(ms<=0){ run.hidden=true; happy.hidden=false; box.classList.add('ny-done'); return false; }
+      var s=Math.floor(ms/1000), d=Math.floor(s/86400);
+      D.textContent=d; DL.textContent=d===1?'day':'days';
+      H.textContent=pad(Math.floor(s%86400/3600)); M.textContent=pad(Math.floor(s%3600/60)); S.textContent=pad(s%60);
+      return true;
+    }
+    if(tick()){ var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
