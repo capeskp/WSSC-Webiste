@@ -11,6 +11,25 @@ site_url: https://watlingtonsportsandsocialclub.co.uk
 display_url: https://watlingtonsportsandsocialclub.co.uk
 
 collections:
+  - name: "seasons"
+    label: "Seasonal themes"
+    files:
+      - name: "seasons"
+        label: "Seasonal themes (Christmas, Halloween...)"
+        file: "src/_data/seasons.json"
+        fields:
+          - label: "Themes"
+            name: "themes"
+            widget: "list"
+            summary: "{{label}} — {{start}} to {{end}}"
+            hint: "Each theme switches on automatically between its start and end dates (MM-DD, e.g. 12-01). A theme can run over New Year (e.g. 12-01 to 01-06)."
+            fields:
+              - { label: "Name", name: "label", widget: "string" }
+              - { label: "Theme", name: "name", widget: "select", options: ["christmas", "halloween"] }
+              - { label: "Start (MM-DD)", name: "start", widget: "string", pattern: ["^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "Use MM-DD, e.g. 12-01"] }
+              - { label: "End (MM-DD)", name: "end", widget: "string", pattern: ["^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "Use MM-DD, e.g. 01-06"] }
+              - { label: "Switched on", name: "enabled", widget: "boolean", default: true }
+
   - name: "site"
     label: "Site settings (nav, hero)"
     files:

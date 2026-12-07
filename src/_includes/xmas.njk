@@ -1,5 +1,18 @@
-{# Christmas decorations: switched on automatically 1 Dec - 6 Jan #}
-<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=6))document.documentElement.classList.add('xmas');})();</script>
+{# Seasonal themes + Christmas decorations. Dates: src/_data/seasons.json #}
+<script>
+/* Seasonal theme switcher: themes and dates are in src/_data/seasons.json (editable in the CMS) */
+(function(){
+  var themes={{ seasons.themes | dump | safe }}, d=new Date();
+  var t=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  for(var i=0;i<themes.length;i++){
+    var s=themes[i]; if(!s.enabled) continue;
+    var on = s.start<=s.end ? (t>=s.start && t<=s.end) : (t>=s.start || t<=s.end);
+    if(on){ document.documentElement.setAttribute('data-season', s.name);
+      if(s.name==='christmas') document.documentElement.classList.add('xmas');
+      break; }
+  }
+})();
+</script>
 <div class="xmas-frame" aria-hidden="true">
   <span class="xmas-frost"></span>
   <span class="xmas-holly xmas-holly-left"></span>

@@ -25,6 +25,13 @@
     --ink:#EDEFF2;
     --chalk:#EDEFF2;
   }
+  /* ---- Seasonal colour themes (set by the season switcher in _includes/xmas.njk) ---- */
+  :root[data-season="christmas"]{
+    --paper:#0F2E20;
+    --paper-warm:#143A29;
+    --ink:#F3EFE4;
+    --chalk:#FBF6EA;
+  }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{margin:0; background:var(--paper); overflow-x:hidden;}
@@ -1268,3 +1275,21 @@ html.xmas .xm-snowfall{display:block; position:fixed; inset:0; pointer-events:no
 @media (max-width:720px){
   .xm-santa{width:100px; height:108px;} .xm-elf{width:76px; height:106px;} .xm-snowman{width:84px; height:112px;}
 }
+
+/* Christmas theme: panels that keep their fixed cream background keep dark text */
+:root[data-season="christmas"] .membership-benefits p,
+:root[data-season="christmas"] .membership-steps,
+:root[data-season="christmas"] .members-price-notice,
+:root[data-season="christmas"] #blog .post,
+:root[data-season="christmas"] #blog .news-category-card,
+:root[data-season="christmas"] #blog #newsEmptyMessage,
+:root[data-season="christmas"] #club-standards .standards-category-card,
+:root[data-season="christmas"] #club-standards .standards-panel,
+:root[data-season="christmas"] .confirmation-card{--ink:#161E27; --chalk:#161E27; color:#161E27;}
+:root[data-season="christmas"] .confirmation-card p{color:#161E27;}
+:root[data-season="christmas"] .membership-steps p,
+:root[data-season="christmas"] .membership-steps li,
+:root[data-season="christmas"] .members-price-notice p,
+:root[data-season="christmas"] #club-standards .standards-panel p,
+:root[data-season="christmas"] #club-standards .standards-panel li{color:#161E27;}
+:root[data-season="christmas"] .confirmation-page{background:var(--paper);}

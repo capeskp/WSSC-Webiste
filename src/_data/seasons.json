@@ -1,0 +1,18 @@
+{
+  "themes": [
+    {
+      "name": "christmas",
+      "label": "Christmas",
+      "start": "12-01",
+      "end": "01-06",
+      "enabled": true
+    },
+    {
+      "name": "halloween",
+      "label": "Halloween",
+      "start": "10-20",
+      "end": "11-01",
+      "enabled": false
+    }
+  ]
+}
