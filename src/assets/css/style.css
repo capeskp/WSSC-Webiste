@@ -28,7 +28,7 @@
   /* ---- Seasonal colour themes (set by the season switcher in _includes/xmas.njk) ---- */
   :root[data-season="christmas"]{
     --paper:#0F2E20;
-    --paper-warm:#143A29;
+    --paper-warm:#0F2E20;
     --ink:#F3EFE4;
     --chalk:#FBF6EA;
   }
