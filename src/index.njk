@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+{% include "xmas.njk" %}
 
 <nav>
   <div class="wrap">
@@ -45,6 +46,7 @@
       </a>
     </div>
   </div>
+  <div class="xmas-garland" aria-hidden="true"></div>
 </nav>
 <header class="hero" id="top">
   <div class="crest-holder">
@@ -57,7 +59,6 @@
 </g></svg>
     <p class="xmas-msg">Merry Christmas<span>&amp; a Happy New Year from all at the club</span></p>
   </div>
-  <script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=6))document.documentElement.classList.add('xmas');})();</script>
   <div class="wrap">
    <div class="status-chip" role="status" aria-live="polite">
     <span class="status-dot"></span>

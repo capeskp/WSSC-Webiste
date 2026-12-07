@@ -22,6 +22,7 @@ eleventyExcludeFromCollections: true
     }
 
     .confirmation-header {
+      position: relative;
       background: #10283e;
       color: #ffffff;
       text-align: center;
@@ -72,11 +73,13 @@ eleventyExcludeFromCollections: true
 </head>
 
 <body>
+{% include "xmas.njk" %}
 
   <main class="confirmation-page">
 
     <header class="confirmation-header">
       <h1>WATLINGTON SPORTS &amp; SOCIAL CLUB</h1>
+      <div class="xmas-garland" aria-hidden="true"></div>
     </header>
 
     <div class="confirmation-card">
