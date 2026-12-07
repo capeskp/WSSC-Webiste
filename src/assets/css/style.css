@@ -209,7 +209,8 @@
 
   footer{background:var(--felt-deep); color:var(--chalk); padding:36px 0; font-size:13px;}
   footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; opacity:0.75;}
-  footer .site-credit{display:flex; align-items:center; gap:8px; font-size:12px;}
+  footer .site-credit{display:flex; align-items:center; justify-content:flex-end; gap:8px; font-size:12px; flex-basis:100%;}
+  @media (max-width:640px){ footer .site-credit{justify-content:flex-start;} }
   footer .site-credit img{height:32px; width:auto; display:block;}
 
   @media (max-width:720px){
