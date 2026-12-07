@@ -1313,3 +1313,12 @@ html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-gre
   html.xmas footer{padding-top:78px;}
 }
 @media (prefers-reduced-motion: reduce){ html.xmas .xf-cane{animation:none;} }
+
+/* Mobile: reviews stack in one column (fixes squashed cards and 7px sideways scroll); tidy review form */
+@media (max-width:720px){
+  .quotes{grid-template-columns:1fr; gap:22px;}
+  .quote-card{--r:0deg;}
+  .testimonial-form label{display:block; margin-top:10px;}
+  .testimonial-form input[type="text"]{display:block; width:100%; box-sizing:border-box; padding:10px 12px; margin-top:4px; font-size:16px;}
+  .testimonial-form button{margin-top:14px;}
+}
