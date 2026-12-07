@@ -1225,9 +1225,9 @@ html.xmas .xmas-frost{position:absolute; inset:0;
 html.xmas .xmas-holly{position:absolute; bottom:-6px; width:120px; height:120px; background:url(/assets/img/xmas-holly-corner.svg) no-repeat center/contain; filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));}
 html.xmas .xmas-holly-left{left:-6px;}
 html.xmas .xmas-holly-right{right:-6px; transform:scaleX(-1);}
-html.xmas .xmas-garland{display:block; position:absolute; left:0; right:0; top:100%; height:30px; margin-top:-1px; pointer-events:none; z-index:2;
-  background:url(/assets/img/xmas-garland-wire.svg) repeat-x 0 0/160px 30px;}
-html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{content:""; position:absolute; inset:0; background-repeat:repeat-x; background-size:160px 30px;
+html.xmas .xmas-garland{display:block; position:absolute; left:0; right:0; top:100%; height:42px; margin-top:-1px; pointer-events:none; z-index:2;
+  background:url(/assets/img/xmas-garland-wire.svg) repeat-x 0 0/224px 42px;}
+html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{content:""; position:absolute; inset:0; background-repeat:repeat-x; background-size:224px 42px;
   animation:xmasGarland 2s ease-in-out infinite;}
 html.xmas .xmas-garland::before{background-image:url(/assets/img/xmas-garland-a.svg);}
 html.xmas .xmas-garland::after{background-image:url(/assets/img/xmas-garland-b.svg); animation-delay:-1s;}
@@ -1235,8 +1235,8 @@ html.xmas .xmas-garland::after{background-image:url(/assets/img/xmas-garland-b.s
 @media (max-width:720px){
   html.xmas .xmas-holly{width:72px; height:72px;}
   html.xmas .xmas-frost{-webkit-mask-image:linear-gradient(to right, #000 0, transparent 50px, transparent calc(100% - 50px), #000 100%); mask-image:linear-gradient(to right, #000 0, transparent 50px, transparent calc(100% - 50px), #000 100%);}
-  html.xmas .xmas-garland{height:24px; background-size:128px 24px;}
-  html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{background-size:128px 24px;}
+  html.xmas .xmas-garland{height:32px; background-size:171px 32px;}
+  html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{background-size:171px 32px;}
 }
 @media (prefers-reduced-motion: reduce){ html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{animation:none;} }
 
@@ -1293,3 +1293,23 @@ html.xmas .xm-snowfall{display:block; position:fixed; inset:0; pointer-events:no
 :root[data-season="christmas"] #club-standards .standards-panel p,
 :root[data-season="christmas"] #club-standards .standards-panel li{color:#161E27;}
 :root[data-season="christmas"] .confirmation-page{background:var(--paper);}
+
+/* Christmas footer: tinsel, crackers and candy canes */
+.xmas-footer{display:none;}
+html.xmas footer{position:relative; padding-top:112px;}
+html.xmas .xmas-footer{display:block; position:absolute; left:0; right:0; top:-8px; height:110px; pointer-events:none;}
+html.xmas .xf-tinsel{position:absolute; left:0; right:0; top:0; height:26px; z-index:2; background:url(/assets/img/xmas-tinsel.svg) repeat-x 0 0/120px 26px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));}
+html.xmas .xf-item{position:absolute; background-repeat:no-repeat; background-size:contain; transform:translateX(-50%); filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));}
+html.xmas .xf-cane{top:4px; width:40px; height:80px; background-image:url(/assets/img/xmas-candy-cane.svg); transform-origin:60% 12%; animation:xfSwing 3.2s ease-in-out infinite alternate;}
+html.xmas .xf-cane.xf-flip{transform:translateX(-50%) scaleX(-1); animation-direction:alternate-reverse;}
+@keyframes xfSwing{from{rotate:-6deg} to{rotate:6deg}}
+html.xmas .xf-crackers{top:16px; width:150px; height:72px;
+  background-image:url(/assets/img/xmas-cracker-red.svg), url(/assets/img/xmas-cracker-green.svg);
+  background-size:132px 45px, 132px 45px; background-position:4px 0, 14px 24px;}
+html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-green.svg), url(/assets/img/xmas-cracker-red.svg);}
+@media (max-width:720px){
+  html.xmas .xf-crackers{width:92px; height:46px; background-size:80px 27px, 80px 27px; background-position:3px 0, 9px 15px;}
+  html.xmas .xf-cane{width:26px; height:52px;}
+  html.xmas footer{padding-top:78px;}
+}
+@media (prefers-reduced-motion: reduce){ html.xmas .xf-cane{animation:none;} }

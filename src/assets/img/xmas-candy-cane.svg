@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="80" viewBox="0 0 40 80">
+<defs><clipPath id="c"><path d="M14 78 L14 22 A11 11 0 0 1 36 22 L36 28 L28 28 L28 22 A3 3 0 0 0 22 22 L22 78Z"/></clipPath></defs>
+<path d="M14 78 L14 22 A11 11 0 0 1 36 22 L36 28 L28 28 L28 22 A3 3 0 0 0 22 22 L22 78Z" fill="#fbfbf7" stroke="#d9d6cc" stroke-width=".8"/>
+<g clip-path="url(#c)" fill="#d42a2a"><rect x="-10" y="-4" width="60" height="5" transform="rotate(-35 20 -4)"/><rect x="-10" y="6" width="60" height="5" transform="rotate(-35 20 6)"/><rect x="-10" y="16" width="60" height="5" transform="rotate(-35 20 16)"/><rect x="-10" y="26" width="60" height="5" transform="rotate(-35 20 26)"/><rect x="-10" y="36" width="60" height="5" transform="rotate(-35 20 36)"/><rect x="-10" y="46" width="60" height="5" transform="rotate(-35 20 46)"/><rect x="-10" y="56" width="60" height="5" transform="rotate(-35 20 56)"/><rect x="-10" y="66" width="60" height="5" transform="rotate(-35 20 66)"/><rect x="-10" y="76" width="60" height="5" transform="rotate(-35 20 76)"/><rect x="-10" y="86" width="60" height="5" transform="rotate(-35 20 86)"/></g>
+<path d="M16 76 L16 24" stroke="#ffffff" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>
+</svg>
