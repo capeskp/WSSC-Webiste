@@ -1344,22 +1344,23 @@ html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-gre
 .ny-time b{font-weight:600;}
 .ny-happy{margin:0; font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; font-size:13cqw; line-height:1.05; letter-spacing:.04em;}
 .ny-happy .ny-year{font-size:22cqw; margin-top:2cqw;}
-/* sparkles twinkling round the dial */
-.ny-spark{position:absolute; width:10%; aspect-ratio:1; pointer-events:none; opacity:0;
-  background:radial-gradient(circle,#fff 0 18%,transparent 19%), linear-gradient(#FFF6D6,#FFF6D6) center/2px 100% no-repeat, linear-gradient(#FFF6D6,#FFF6D6) center/100% 2px no-repeat;
-  filter:drop-shadow(0 0 3px #F2C14E) drop-shadow(0 0 7px rgba(242,193,78,.7)); animation:nyTwinkle 2.4s ease-in-out infinite;}
-.ny-spark.s1{top:9%; left:16%;}
-.ny-spark.s2{top:16%; right:12%; animation-delay:.6s; width:7%;}
-.ny-spark.s3{bottom:12%; right:17%; animation-delay:1.2s;}
-.ny-spark.s4{bottom:16%; left:11%; animation-delay:1.8s; width:7%;}
+/* sparkles twinkling round the dial (placed by script) */
+.ny-sparks{position:absolute; inset:0; pointer-events:none;}
+.ny-spark, .ny-glit{position:absolute; aspect-ratio:1; transform:translate(-50%,-50%) scale(.2); opacity:0; pointer-events:none;
+  animation:nyTwinkle 2.4s ease-in-out infinite;}
+.ny-spark{background:radial-gradient(circle,#fff 0 16%,transparent 17%),
+  linear-gradient(var(--c),var(--c)) center/12% 100% no-repeat, linear-gradient(var(--c),var(--c)) center/100% 12% no-repeat;
+  -webkit-mask:radial-gradient(circle,#000 0 30%,rgba(0,0,0,.55) 45%,transparent 72%); mask:radial-gradient(circle,#000 0 30%,rgba(0,0,0,.55) 45%,transparent 72%);
+  filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 8px var(--c)) brightness(1.15);}
+.ny-glit{border-radius:50%; background:var(--c); box-shadow:0 0 4px var(--c), 0 0 8px var(--c);}
 .ny-done .ny-spark{animation-duration:1.2s;}
 @keyframes nyShimmer{to{background-position:-250% 0;}}
-@keyframes nyTwinkle{0%,100%{opacity:0; transform:scale(.3) rotate(0deg);} 45%{opacity:1; transform:scale(1) rotate(45deg);} 60%{opacity:.9;}}
+@keyframes nyTwinkle{0%,100%{opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(0deg);} 45%{opacity:1; transform:translate(-50%,-50%) scale(1) rotate(45deg);} 60%{opacity:.9;}}
 /* phones: bigger crest while the countdown is on so the numbers stay readable */
 @media (max-width:720px){
   html.ny-on .crest-holder{width:210px; height:210px;}
 }
 @media (prefers-reduced-motion: reduce){
   .ny-year, .ny-happy{animation:none; background-position:30% 0;}
-  .ny-spark{animation:none; opacity:.85; transform:rotate(45deg);}
+  .ny-spark, .ny-glit{animation:none; opacity:.85; transform:translate(-50%,-50%);}
 }

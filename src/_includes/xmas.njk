@@ -121,6 +121,17 @@
     document.getElementById('nyYear2').textContent=year;
     box.setAttribute('aria-label','Countdown to '+year);
     var target=new Date(year,0,1,0,0,0).getTime();
+    /* sparkles: random sizes, colours and timings round the rim of the dial */
+    var cols=['#F2C14E','#FFF6D6','#ffffff','#ff5a5a','#5ee08a','#6fb6ff','#ff8ad8','#d9dde3'];
+    var wrap=box.querySelector('.ny-sparks');
+    for(var i=0;i<38;i++){
+      var sp=document.createElement('span'), star=i<24, a=(i/38)*Math.PI*2+Math.random()*0.35;
+      var r=(star?47:44)+Math.random()*(star?13:14), size=star?(6+Math.random()*13):(1.8+Math.random()*2.6);
+      sp.className=star?'ny-spark':'ny-glit';
+      sp.style.cssText='left:'+(50+Math.cos(a)*r)+'%;top:'+(50+Math.sin(a)*r)+'%;width:'+size+'%;--c:'+cols[Math.floor(Math.random()*cols.length)]+
+        ';animation-delay:'+(-Math.random()*3).toFixed(2)+'s;animation-duration:'+(1.4+Math.random()*2).toFixed(2)+'s';
+      wrap.appendChild(sp);
+    }
     function pad(n){return (n<10?'0':'')+n;}
     function tick(){
       var ms=target-Date.now();
