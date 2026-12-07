@@ -1386,5 +1386,15 @@ html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-gre
 .donate-secure{margin:14px 0 0; font-size:14px; color:#E9D9A6;}
 .donate-small{margin:12px 0 0; padding-top:12px; border-top:1px solid rgba(242,193,78,.3); font-size:13px; line-height:1.55; color:#D9D3C2;}
 @keyframes donatePulse{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.55);} 50%{box-shadow:0 0 0 9px rgba(242,193,78,0);}}
-@media (max-width:600px){ .donate-card{padding:26px 20px 22px;} .donate-intro{font-size:16px;} .donate-btn{display:block; text-align:center;} }
+.donate-card{max-width:860px;}
+.donate-causes{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:4px;}
+.donate-cause{display:flex; flex-direction:column; padding:20px; border:1px solid rgba(242,193,78,.45); border-radius:6px; background:rgba(255,255,255,.05);}
+.donate-cause h3{margin:0 0 6px; font-size:19px; color:var(--chalk);}
+.donate-blurb{margin:0 0 6px; font-family:'Lora',serif; font-size:15px; line-height:1.5; color:#E9E3D3;}
+.donate-reg{margin:0 0 10px; font-size:12.5px; color:#D9D3C2;}
+.donate-cause-total{margin:0 0 12px; font-family:'Oswald',sans-serif; color:#F3EFE4;}
+.donate-cause-total[hidden]{display:none;}
+.donate-cause-total strong{font-size:22px; color:#F8E7B0;}
+.donate-cause .donate-btn{margin-top:auto; text-align:center; font-size:15px; padding:13px 18px;}
+@media (max-width:640px){ .donate-card{padding:26px 18px 22px;} .donate-intro{font-size:16px;} .donate-causes{grid-template-columns:1fr;} }
 @media (prefers-reduced-motion: reduce){ .donate-btn, .donate-bar span{animation:none;} }

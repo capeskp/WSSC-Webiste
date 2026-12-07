@@ -2,11 +2,27 @@
   "enabled": false,
   "navLabel": "Donate",
   "eyebrow": "Christmas appeal",
-  "title": "Help local families this Christmas",
-  "intro": "Times are hard for some families in and around Watlington. The club is collecting donations to help local families in need, and every gift, large or small, makes a difference.",
-  "small": "Watlington Sports & Social Club is a members' club, not a registered charity, so Gift Aid can't be claimed. Donations are kept separate from club funds and passed on to local families in need, less the card provider's small processing fee. The committee will post an update here on how the money was used.",
-  "buttonText": "Donate now",
-  "paymentLink": "",
-  "target": 500,
-  "showTotal": true
+  "title": "Help local families & children this Christmas",
+  "intro": "This Christmas the club is raising money for two local causes. Choose where your gift goes: King's Lynn Foodbank, helping families who can't afford food, or Rudham Ward, the children's ward at the Queen Elizabeth Hospital.",
+  "small": "Watlington Sports & Social Club is a members' club, not a registered charity, so Gift Aid can't be claimed on these donations. Every donation is kept separate from club funds and paid in full to the charity you chose, less the card provider's small processing fee. We'll post an update here when the money has been handed over.",
+  "target": 1000,
+  "showTotal": true,
+  "charities": [
+    {
+      "name": "King's Lynn Foodbank",
+      "blurb": "Emergency food and support for local people in crisis.",
+      "regNo": "",
+      "paymentLink": "",
+      "linkId": "",
+      "buttonText": "Donate to the Foodbank"
+    },
+    {
+      "name": "Rudham Ward, Queen Elizabeth Hospital",
+      "blurb": "The QEH children's ward, via The Queen Elizabeth Hospital King's Lynn Charitable Fund.",
+      "regNo": "1051327",
+      "paymentLink": "",
+      "linkId": "",
+      "buttonText": "Donate to Rudham Ward"
+    }
+  ]
 }

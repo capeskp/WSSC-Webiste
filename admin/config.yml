@@ -43,10 +43,20 @@ collections:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Intro text", name: "intro", widget: "text" }
           - { label: "Small print", name: "small", widget: "text" }
-          - { label: "Button text", name: "buttonText", widget: "string" }
-          - { label: "Stripe payment link", name: "paymentLink", widget: "string", required: false, hint: "Starts https://donate.stripe.com/ or https://buy.stripe.com/", pattern: ["^$|^https://(donate|buy)\\.stripe\\.com/.+", "Must be a Stripe payment link"] }
-          - { label: "Target (£)", name: "target", widget: "number", value_type: "int", min: 0, hint: "Set to 0 to show the total with no target." }
-          - { label: "Show running total", name: "showTotal", widget: "boolean" }
+          - { label: "Combined target (£)", name: "target", widget: "number", value_type: "int", min: 0, hint: "Set to 0 to show the total with no target." }
+          - { label: "Show running totals", name: "showTotal", widget: "boolean" }
+          - label: "Charities"
+            name: "charities"
+            widget: "list"
+            summary: "{{name}}"
+            hint: "A charity only appears once its Stripe payment link is filled in."
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Short description", name: "blurb", widget: "string" }
+              - { label: "Registered charity number", name: "regNo", widget: "string", required: false }
+              - { label: "Stripe payment link", name: "paymentLink", widget: "string", required: false, hint: "Starts https://donate.stripe.com/ or https://buy.stripe.com/", pattern: ["^$|^https://(donate|buy)\\.stripe\\.com/.+", "Must be a Stripe payment link"] }
+              - { label: "Stripe payment link ID", name: "linkId", widget: "string", required: false, hint: "Starts plink_ (from Stripe). Needed for this charity's own total.", pattern: ["^$|^plink_[A-Za-z0-9]+$", "Starts plink_"] }
+              - { label: "Button text", name: "buttonText", widget: "string" }
 
   - name: "site"
     label: "Site settings (nav, hero)"
