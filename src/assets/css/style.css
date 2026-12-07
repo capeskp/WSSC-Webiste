@@ -1232,3 +1232,35 @@ html.xmas .xmas-garland::after{background-image:url(/assets/img/xmas-garland-b.s
   html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{background-size:128px 24px;}
 }
 @media (prefers-reduced-motion: reduce){ html.xmas .xmas-garland::before, html.xmas .xmas-garland::after{animation:none;} }
+
+/* --- Christmas visitors: Santa, an elf and a reindeer pop in at random --- */
+.xm-chars{display:none;}
+html.xmas .xm-chars{display:block;}
+.xm-char{position:fixed; bottom:0; z-index:46; pointer-events:none; visibility:hidden; overflow:visible; filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));}
+.xm-char.show{visibility:visible;}
+.xm-santa{width:150px; height:162px; transform:translateY(105%); transition:transform .9s cubic-bezier(.2,.8,.3,1.1);}
+.xm-santa.up{transform:translateY(22%);}
+.xm-santa-arm{transform-box:fill-box; transform-origin:50% 100%; animation:xmWave .7s ease-in-out infinite alternate;}
+@keyframes xmWave{from{transform:rotate(-18deg)} to{transform:rotate(22deg)}}
+.xm-elf{width:110px; height:154px; transform:translateY(105%); transition:transform .8s cubic-bezier(.2,.8,.3,1.2);}
+.xm-elf.up{transform:translateY(4%);}
+.xm-elf-body{transform-box:fill-box; transform-origin:50% 100%; animation:xmDance .9s ease-in-out infinite;}
+@keyframes xmDance{0%,100%{transform:translateY(0) rotate(-6deg)} 25%{transform:translateY(-10px) rotate(0)} 50%{transform:translateY(0) rotate(6deg)} 75%{transform:translateY(-10px) rotate(0)}}
+.xm-elf-arm,.xm-elf-leg{transform-box:fill-box; transform-origin:50% 0;}
+.xm-elf-arm-l{animation:xmArmL .45s ease-in-out infinite alternate;} .xm-elf-arm-r{animation:xmArmR .45s ease-in-out infinite alternate;}
+@keyframes xmArmL{from{transform:rotate(20deg)} to{transform:rotate(150deg)}}
+@keyframes xmArmR{from{transform:rotate(-150deg)} to{transform:rotate(-20deg)}}
+.xm-elf-leg-l{animation:xmKick .45s ease-in-out infinite alternate;} .xm-elf-leg-r{animation:xmKick .45s ease-in-out infinite alternate-reverse;}
+@keyframes xmKick{from{transform:rotate(-14deg)} to{transform:rotate(14deg)}}
+.xm-deer{width:170px; height:125px; left:-190px; bottom:4px;}
+.xm-deer.run{animation:xmTrot 10s linear forwards;}
+.xm-deer.run .xm-deer-body{transform-box:fill-box; animation:xmHop .5s ease-in-out infinite;}
+.xm-deer.run .xm-deer-leg{transform-box:fill-box; transform-origin:50% 0;}
+.xm-deer.run .xm-deer-leg-a{animation:xmLeg .5s ease-in-out infinite alternate;}
+.xm-deer.run .xm-deer-leg-b{animation:xmLeg .5s ease-in-out infinite alternate-reverse;}
+@keyframes xmTrot{from{transform:translateX(0)} to{transform:translateX(calc(100vw + 380px))}}
+@keyframes xmHop{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}}
+@keyframes xmLeg{from{transform:rotate(-22deg)} to{transform:rotate(22deg)}}
+@media (max-width:720px){
+  .xm-santa{width:100px; height:108px;} .xm-elf{width:76px; height:106px;} .xm-deer{width:120px; height:88px; left:-140px;}
+}
