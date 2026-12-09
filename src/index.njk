@@ -140,7 +140,7 @@
   var box=document.getElementById('donateTotal'); if(!box || !window.fetch) return;
   var target=parseFloat(box.getAttribute('data-target'))||0;
   var fmt=function(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
-  fetch('/.netlify/functions/donation-total').then(function(r){return r.ok?r.json():null}).then(function(d){
+  fetch('/.netlify/functions/donation-total',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d || !d.configured || d.error) return;
     document.getElementById('donateRaised').textContent=fmt(d.total);
     if(!target) document.getElementById('donateOf').hidden=true; else document.getElementById('donateOf').textContent=' raised so far towards '+fmt(target);

@@ -11,8 +11,8 @@ export default async () => {
     .split(",").map((s) => s.trim()).filter((s) => /^plink_[A-Za-z0-9]+$/.test(s));
   const headers = {
     "Content-Type": "application/json",
-    "Cache-Control": "public, max-age=60",
-    "Netlify-CDN-Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+    "Cache-Control": "no-cache",
+    "Netlify-CDN-Cache-Control": "public, s-maxage=30",
   };
   if (!key || !ids.length) {
     return new Response(JSON.stringify({ configured: false }), { status: 200, headers });
@@ -41,7 +41,7 @@ export default async () => {
     }
   } catch (e) {
     return new Response(JSON.stringify({ configured: true, error: true }), {
-      status: 200, headers: { ...headers, "Netlify-CDN-Cache-Control": "public, s-maxage=30" },
+      status: 200, headers: { ...headers, "Netlify-CDN-Cache-Control": "public, s-maxage=15" },
     });
   }
   return new Response(JSON.stringify({ configured: true, total: pence(total), count, links }), { status: 200, headers });
