@@ -14,7 +14,8 @@
       "regNo": "1209832",
       "paymentLink": "https://donate.stripe.com/4gMbJ17236fZcka7iU5Rm00",
       "linkId": "plink_1Uk6mvGkFbgCerYQ31G8lqYT",
-      "buttonText": "Donate to the Foodbank"
+      "buttonText": "Donate to the Foodbank",
+      "offline": 0
     },
     {
       "name": "Rudham Ward, Queen Elizabeth Hospital",
@@ -22,7 +23,8 @@
       "regNo": "1051327",
       "paymentLink": "https://donate.stripe.com/fZu4gz5XZ5bV1Fw5aM5Rm01",
       "linkId": "plink_1Uk6tfGkFbgCerYQAeZKW3H1",
-      "buttonText": "Donate to Rudham Ward"
+      "buttonText": "Donate to Rudham Ward",
+      "offline": 0
     }
   ]
 }

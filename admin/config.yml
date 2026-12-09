@@ -30,6 +30,23 @@ collections:
               - { label: "End (MM-DD)", name: "end", widget: "string", pattern: ["^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "Use MM-DD, e.g. 01-06"] }
               - { label: "Switched on", name: "enabled", widget: "boolean", default: true }
 
+  - name: "raffle"
+    label: "Christmas raffle"
+    files:
+      - name: "raffle"
+        label: "Christmas raffle"
+        file: "src/_data/raffle.json"
+        fields:
+          - { label: "Show on the website", name: "enabled", widget: "boolean", hint: "Appears in What's on. Tickets are sold at the bar only, never online." }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Prize", name: "prize", widget: "string", required: false, hint: "e.g. A Christmas hamper" }
+          - { label: "Prize details", name: "prizeDetail", widget: "text", required: false, hint: "What's in it, and who kindly donated it" }
+          - { label: "Prize photo", name: "image", widget: "image", required: false }
+          - { label: "Ticket price", name: "ticketPrice", widget: "string", required: false, hint: "e.g. £1 each or 6 for £5" }
+          - { label: "Draw day and time", name: "drawWhen", widget: "string", required: false, hint: "e.g. Saturday 20 December at 9pm" }
+          - { label: "Where the money goes", name: "charityNote", widget: "text" }
+          - { label: "Small print", name: "smallPrint", widget: "text" }
+
   - name: "keysFortune"
     label: "Keys to the Fortune"
     files:
@@ -73,6 +90,7 @@ collections:
               - { label: "Stripe payment link", name: "paymentLink", widget: "string", required: false, hint: "Starts https://donate.stripe.com/ or https://buy.stripe.com/", pattern: ["^$|^https://(donate|buy)\\.stripe\\.com/.+", "Must be a Stripe payment link"] }
               - { label: "Stripe payment link ID", name: "linkId", widget: "string", required: false, hint: "Starts plink_ (from Stripe). Needed for this charity's own total.", pattern: ["^$|^plink_[A-Za-z0-9]+$", "Starts plink_"] }
               - { label: "Button text", name: "buttonText", widget: "string" }
+              - { label: "Raised at the club (£)", name: "offline", widget: "number", value_type: "float", min: 0, required: false, hint: "Raffle, bucket and other cash for this charity. Added to the website totals." }
 
   - name: "site"
     label: "Site settings (nav, hero)"
