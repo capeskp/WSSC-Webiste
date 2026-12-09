@@ -1287,6 +1287,11 @@ html.xmas .xm-snowfall{display:block; position:fixed; inset:0; pointer-events:no
 :root[data-season="christmas"] #club-standards .standards-category-card,
 :root[data-season="christmas"] #club-standards .standards-panel,
 :root[data-season="christmas"] .confirmation-card{--ink:#161E27; --chalk:#161E27; --brass-dark:#7A6224; color:#161E27;}
+/* Forms inside cream panels (club standards suggestion and complaint forms) keep their cream fields */
+:root[data-season="christmas"] #club-standards .standards-panel{--paper:#F3EFE4; --paper-warm:#E9E2D0;}
+:root[data-season="christmas"] #club-standards .standards-panel h4,
+:root[data-season="christmas"] #club-standards .standards-panel label,
+:root[data-season="christmas"] #club-standards .standards-panel small{color:#161E27;}
 :root[data-season="christmas"] .confirmation-card p{color:#161E27;}
 :root[data-season="christmas"] .membership-steps p,
 :root[data-season="christmas"] .membership-steps li,
