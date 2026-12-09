@@ -1398,3 +1398,7 @@ html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-gre
 .donate-cause .donate-btn{margin-top:auto; text-align:center; font-size:15px; padding:13px 18px;}
 @media (max-width:640px){ .donate-card{padding:26px 18px 22px;} .donate-intro{font-size:16px;} .donate-causes{grid-template-columns:1fr;} }
 @media (prefers-reduced-motion: reduce){ .donate-btn, .donate-bar span{animation:none;} }
+
+/* Menu links: stop the sticky menu (and Christmas lights) covering the top of the section you jump to */
+section[id]{scroll-margin-top:150px;}
+@media (max-width:720px){ section[id]{scroll-margin-top:100px;} }
