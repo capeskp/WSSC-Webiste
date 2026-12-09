@@ -1,0 +1,159 @@
+---
+permalink: /directory/index.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ directory.title }} | {{ site.siteName }}</title>
+<meta name="description" content="{{ directory.intro }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="dir-page">
+{% include "xmas.njk" %}
+
+<nav>
+  <div class="wrap">
+    <a href="/" class="brandmark" style="display:flex; align-items:center; gap:10px;">
+      <img src="{{ site.crestNav }}" alt="{{ site.siteName }} crest" style="width:36px; height:36px; border-radius:50%;">
+      {{ site.siteName | upper }}
+    </a>
+    <div class="dir-navlinks"><a href="/">&larr; Back to the club website</a></div>
+  </div>
+  <div class="xmas-garland" aria-hidden="true"></div>
+</nav>
+
+<main>
+<section class="dir-hero">
+  <div class="wrap">
+    <p class="eyebrow">Supporting local</p>
+    <h1 class="dir-title">{{ directory.title }}</h1>
+    <p class="dir-intro">{{ directory.intro }}</p>
+    <p class="dir-disclaimer"><strong>Please note:</strong> {{ directory.disclaimer }}</p>
+    <a class="btn btn-brass" href="#add-your-business">List your business</a>
+  </div>
+</section>
+
+<section class="dir-list-section" aria-labelledby="dirListHeading">
+  <div class="wrap">
+    <h2 class="dir-h2" id="dirListHeading">Find a local business</h2>
+    <div class="dir-controls">
+      <label class="dir-control">
+        <span>Search</span>
+        <input type="search" id="dirSearch" placeholder="e.g. plumber, cakes, Watlington">
+      </label>
+      <label class="dir-control">
+        <span>Category</span>
+        <select id="dirCategory">
+          <option value="">All categories</option>
+          {% for c in directory.categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <div class="dir-grid" id="dirGrid">
+      {% for b in directory.listings %}
+      <article class="dir-card" data-category="{{ b.category }}" data-until="{{ b.listedUntil }}" data-text="{{ (b.name + ' ' + b.category + ' ' + (b.description or '') + ' ' + (b.area or '')) | lower }}">
+        <div class="dir-card-top">
+          <span class="dir-chip">{{ b.category }}</span>
+          {% if b.member %}<span class="dir-member">Club member</span>{% endif %}
+        </div>
+        <h3>{{ b.name }}</h3>
+        {% if b.description %}<p class="dir-desc">{{ b.description }}</p>{% endif %}
+        {% if b.area %}<p class="dir-area"><b>Covers:</b> {{ b.area }}</p>{% endif %}
+        <ul class="dir-contact">
+          {% if b.phone %}<li><a href="tel:{{ b.phone | replace(' ', '') }}">{{ b.phone }}</a></li>{% endif %}
+          {% if b.email %}<li><a href="mailto:{{ b.email }}">{{ b.email }}</a></li>{% endif %}
+          {% if b.website %}<li><a href="{{ b.website }}" target="_blank" rel="noopener nofollow">Website</a></li>{% endif %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="dir-empty" id="dirEmpty" {% if directory.listings.length %}hidden{% endif %}>{% if directory.listings.length %}No businesses match your search. Try another word or category.{% else %}No businesses are listed yet. Be the first: add yours below.{% endif %}</p>
+  </div>
+</section>
+
+<section class="dir-form-section" id="add-your-business">
+  <div class="wrap">
+    <h2 class="dir-h2">List your business</h2>
+    <p class="dir-form-intro">Fill in the form and the committee will check your details before they go live. Listings are free for club members and run for a year. You can ask for yours to be changed or removed at any time by emailing the club.</p>
+
+    <form name="directory-listing" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/directory-received/" class="join-form dir-form">
+      <input type="hidden" name="form-name" value="directory-listing">
+      <p style="display:none;"><label>Don't fill this in: <input name="bot-field"></label></p>
+
+      <label for="dl-business">Business name</label>
+      <input id="dl-business" name="business-name" type="text" required>
+
+      <label for="dl-name">Your name</label>
+      <input id="dl-name" name="contact-name" type="text" autocomplete="name" required>
+
+      <label for="dl-category">Category</label>
+      <select id="dl-category" name="category" required>
+        <option value="">Choose a category</option>
+        {% for c in directory.categories %}<option>{{ c }}</option>{% endfor %}
+      </select>
+
+      <label for="dl-desc">What you do (up to 300 characters)</label>
+      <textarea id="dl-desc" name="description" maxlength="300" rows="4" required></textarea>
+
+      <label for="dl-area">Area you cover</label>
+      <input id="dl-area" name="area" type="text" placeholder="e.g. Watlington and 10 miles around">
+
+      <label for="dl-phone">Phone number to show</label>
+      <input id="dl-phone" name="phone" type="tel" autocomplete="tel">
+
+      <label for="dl-email">Email address</label>
+      <input id="dl-email" name="email" type="email" autocomplete="email" required>
+
+      <label for="dl-web">Website or Facebook page (optional)</label>
+      <input id="dl-web" name="website" type="url" placeholder="https://">
+
+      <label for="dl-member">Club membership number (if you're a member)</label>
+      <input id="dl-member" name="membership-number" type="text">
+
+      <label class="dir-check"><input type="checkbox" name="insurance-confirmed" value="yes" required> I confirm I hold the insurance and qualifications my trade needs.</label>
+      <label class="dir-check"><input type="checkbox" name="publish-consent" value="yes" required> I agree to the details above (apart from my email, unless I've asked for it to be shown) being published on the club website, and I know I can ask for them to be removed at any time.</label>
+
+      <button class="btn btn-brass" type="submit">Send for approval</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{{ site.footerCopyright }}</span>
+    <span>{{ site.footerLocation }}</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var today=new Date(); today.setHours(0,0,0,0);
+  var cards=[].slice.call(document.querySelectorAll('.dir-card'));
+  var q=document.getElementById('dirSearch'), cat=document.getElementById('dirCategory'), empty=document.getElementById('dirEmpty');
+  cards.forEach(function(c){
+    var u=c.getAttribute('data-until');
+    if(u){ var d=new Date(u+'T23:59:59'); if(!isNaN(d) && d<today){ c.remove(); } }
+  });
+  cards=[].slice.call(document.querySelectorAll('.dir-card'));
+  function filter(){
+    var term=(q.value||'').trim().toLowerCase(), cv=cat.value, shown=0;
+    cards.forEach(function(c){
+      var ok=(!cv || c.getAttribute('data-category')===cv) && (!term || c.getAttribute('data-text').indexOf(term)>-1);
+      c.hidden=!ok; if(ok) shown++;
+    });
+    if(cards.length){ empty.hidden=shown>0; }
+    else { empty.hidden=false; }
+  }
+  q.addEventListener('input',filter); cat.addEventListener('change',filter); filter();
+})();
+</script>
+</body>
+</html>

@@ -30,6 +30,33 @@ collections:
               - { label: "End (MM-DD)", name: "end", widget: "string", pattern: ["^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "Use MM-DD, e.g. 01-06"] }
               - { label: "Switched on", name: "enabled", widget: "boolean", default: true }
 
+  - name: "directory"
+    label: "Local Business Directory"
+    files:
+      - name: "directory"
+        label: "Local Business Directory"
+        file: "src/_data/directory.json"
+        fields:
+          - { label: "Page title", name: "title", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - { label: "Disclaimer", name: "disclaimer", widget: "text" }
+          - { label: "Categories", name: "categories", widget: "list", field: { label: "Category", name: "category", widget: "string" } }
+          - label: "Approved listings"
+            name: "listings"
+            widget: "list"
+            summary: "{{name}} ({{category}})"
+            hint: "Add a business only after the committee has checked it. Listings disappear by themselves after their 'Listed until' date."
+            fields:
+              - { label: "Business name", name: "name", widget: "string" }
+              - { label: "Category", name: "category", widget: "string", hint: "Use one of the categories above, spelled the same" }
+              - { label: "What they do", name: "description", widget: "text", required: false }
+              - { label: "Area covered", name: "area", widget: "string", required: false }
+              - { label: "Phone", name: "phone", widget: "string", required: false }
+              - { label: "Email (only if they asked for it to be shown)", name: "email", widget: "string", required: false }
+              - { label: "Website", name: "website", widget: "string", required: false }
+              - { label: "Club member", name: "member", widget: "boolean", default: false }
+              - { label: "Listed until", name: "listedUntil", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+
   - name: "raffle"
     label: "Christmas raffle"
     files:

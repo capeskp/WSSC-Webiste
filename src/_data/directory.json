@@ -1,0 +1,22 @@
+{
+  "title": "Local Business Directory",
+  "intro": "Trades and businesses run by club members and local people. Need a plumber, a gardener or a cake for a party? Start here.",
+  "disclaimer": "Businesses are listed at their own request and checked by the committee before they appear. A listing is not a recommendation by the club. Always check insurance, qualifications, reviews and quotes before you hire anyone.",
+  "categories": [
+    "Building & Roofing",
+    "Electrical",
+    "Plumbing & Heating",
+    "Gardening & Landscaping",
+    "Cleaning",
+    "Decorating",
+    "Joinery & Carpentry",
+    "Motor & Mechanics",
+    "Hair & Beauty",
+    "Food & Drink",
+    "Health & Fitness",
+    "Pets & Animals",
+    "IT & Computers",
+    "Other"
+  ],
+  "listings": []
+}
