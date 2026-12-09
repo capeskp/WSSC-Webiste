@@ -1,6 +1,6 @@
 {
   "facebookUrl": "https://www.facebook.com/groups/33684217044",
-  "footerCopyright": "© 2026 Watlington Sports and Social Club",
+  "footerCopyright": "\u00a9 2026 Watlington Sports and Social Club",
   "crestNav": "/assets/img/crest-transparent.png",
   "heroHeadlineLine1": "YOUR VILLAGE.",
   "footerLocation": "The Playing Fields, Church Road, Watlington",
@@ -8,5 +8,6 @@
   "crestHero": "/assets/img/crest-transparent.png",
   "siteName": "Watlington Sports & Social Club",
   "heroLede": "A place to meet. A place to belong.",
-  "openStatus": "Open today · 17:00–23:00"
+  "openStatus": "Open today \u00b7 17:00\u201323:00",
+  "viewsOffset": 0
 }

@@ -126,6 +126,7 @@ collections:
         label: "Site settings"
         file: "src/_data/site.json"
         fields:
+          - { label: "Website views carried over", name: "viewsOffset", widget: "number", value_type: "int", min: 0, required: false, hint: "Added to the live GoatCounter count in the footer. To show a total of X, enter X minus the number the footer shows now." }
           - { label: "Site name", name: "siteName", widget: "string" }
           - { label: "Crest (nav, small)", name: "crestNav", widget: "image" }
           - { label: "Crest (hero corner)", name: "crestHero", widget: "image" }

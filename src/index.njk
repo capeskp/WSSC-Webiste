@@ -2011,7 +2011,8 @@ document.addEventListener('DOMContentLoaded', function () {
       return response.json();
     })
     .then(function (data) {
-      counter.textContent = data.count;
+      var live = parseInt(String(data.count).replace(/\D/g, ''), 10) || 0;
+      counter.textContent = (live + {{ site.viewsOffset or 0 }}).toLocaleString('en-GB');
     })
     .catch(function (error) {
       console.error('Visitor counter error:', error);
