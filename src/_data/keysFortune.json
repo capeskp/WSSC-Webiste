@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "title": "Keys to the Fortune",
+  "jackpotLabel": "This week's jackpot",
+  "jackpot": "",
+  "keyPrice": "",
+  "drawWhen": "",
+  "steps": [
+    "Buy a key at the bar.",
+    "On draw night, the keys are tried in the lock.",
+    "If your key opens the box, the jackpot is yours."
+  ],
+  "smallPrint": "Keys are sold at the bar only, to club members and to guests while they're at the club, and can't be bought online. Players must be 18 or over. The draw takes place at the club. Please gamble responsibly."
+}

@@ -203,6 +203,20 @@
       <div id="moreEvents" class="event-card-grid"></div>
       <p id="noUpcomingEvents" class="event-empty-message" hidden>No upcoming one-off events are currently listed. Please check back soon.</p>
     </div>
+
+    {% if keysFortune.enabled %}
+    <div class="kotf" id="keys-to-the-fortune">
+      <svg class="kotf-key" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="32" r="12"/><circle cx="20" cy="32" r="4"/><path d="M32 32h26M50 32v9M42 32v6"/></svg>
+      <div class="kotf-body">
+        <p class="eyebrow">At the club</p>
+        <h3 class="kotf-title">{{ keysFortune.title }}</h3>
+        {% if keysFortune.jackpot %}<p class="kotf-jackpot"><span>{{ keysFortune.jackpotLabel }}</span><strong>{{ keysFortune.jackpot }}</strong></p>{% endif %}
+        <p class="kotf-meta">{% if keysFortune.keyPrice %}<span><b>Keys:</b> {{ keysFortune.keyPrice }} each</span>{% endif %}{% if keysFortune.drawWhen %}<span><b>Draw:</b> {{ keysFortune.drawWhen }}</span>{% endif %}</p>
+        <ol class="kotf-steps">{% for st in keysFortune.steps %}<li>{{ st }}</li>{% endfor %}</ol>
+        <p class="kotf-small">{{ keysFortune.smallPrint }}</p>
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
 

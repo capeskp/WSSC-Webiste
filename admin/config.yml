@@ -30,6 +30,22 @@ collections:
               - { label: "End (MM-DD)", name: "end", widget: "string", pattern: ["^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "Use MM-DD, e.g. 01-06"] }
               - { label: "Switched on", name: "enabled", widget: "boolean", default: true }
 
+  - name: "keysFortune"
+    label: "Keys to the Fortune"
+    files:
+      - name: "keysFortune"
+        label: "Keys to the Fortune"
+        file: "src/_data/keysFortune.json"
+        fields:
+          - { label: "Show on the website", name: "enabled", widget: "boolean", hint: "Appears in What's on. Keys are sold at the bar only, never online." }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Jackpot heading", name: "jackpotLabel", widget: "string" }
+          - { label: "Current jackpot", name: "jackpot", widget: "string", required: false, hint: "e.g. £250. Leave blank to hide." }
+          - { label: "Key price", name: "keyPrice", widget: "string", required: false, hint: "e.g. £1" }
+          - { label: "Draw day and time", name: "drawWhen", widget: "string", required: false, hint: "e.g. Every Saturday at 9pm" }
+          - { label: "How to play", name: "steps", widget: "list", field: { label: "Step", name: "step", widget: "string" } }
+          - { label: "Small print", name: "smallPrint", widget: "text" }
+
   - name: "donations"
     label: "Donations appeal"
     files:

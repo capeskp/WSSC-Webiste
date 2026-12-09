@@ -1407,3 +1407,19 @@ html.xmas .xf-crackers.xf-flip{background-image:url(/assets/img/xmas-cracker-gre
 /* Menu links: stop the sticky menu (and Christmas lights) covering the top of the section you jump to */
 section[id]{scroll-margin-top:150px;}
 @media (max-width:720px){ section[id]{scroll-margin-top:100px;} }
+
+/* ===== Keys to the Fortune (in-club game; promoted only, no online sales) ===== */
+.kotf{margin-top:40px; display:flex; gap:28px; align-items:flex-start; background:var(--felt); color:var(--chalk); border:2px solid var(--brass); border-radius:6px; padding:30px 32px; box-shadow:0 10px 30px rgba(0,0,0,.15);}
+.kotf .eyebrow{color:#DDB867; margin:0 0 4px;}
+.kotf-key{flex-shrink:0; width:86px; height:86px; color:#F2C14E; filter:drop-shadow(0 0 8px rgba(242,193,78,.45)); transform:rotate(-25deg);}
+.kotf-body{min-width:0; flex:1;}
+.kotf-title{margin:0 0 12px; font-family:'Oswald',sans-serif; font-size:34px; line-height:1.1; color:var(--chalk);}
+.kotf-jackpot{margin:0 0 14px; display:flex; flex-direction:column; gap:2px;}
+.kotf-jackpot span{font-family:'Oswald',sans-serif; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#E9D9A6;}
+.kotf-jackpot strong{font-family:'Oswald',sans-serif; font-size:56px; line-height:1; color:#F8E7B0; text-shadow:0 0 10px rgba(242,193,78,.5);}
+.kotf-meta{margin:0 0 12px; display:flex; flex-wrap:wrap; gap:8px 24px; font-size:17px; color:#F3EFE4;}
+.kotf-meta b{color:#F2C14E; font-weight:600;}
+.kotf-meta:empty{display:none;}
+.kotf-steps{margin:0 0 14px; padding-left:22px; font-family:'Lora',serif; font-size:17px; line-height:1.6; color:#F3EFE4;}
+.kotf-small{margin:0; padding-top:12px; border-top:1px solid rgba(242,193,78,.3); font-size:13px; line-height:1.55; color:#D9D3C2;}
+@media (max-width:600px){ .kotf{flex-direction:column; gap:14px; padding:24px 20px;} .kotf-key{width:64px; height:64px;} .kotf-jackpot strong{font-size:46px;} }
