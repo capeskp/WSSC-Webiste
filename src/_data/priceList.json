@@ -331,12 +331,12 @@
         },
         {
           "name": "Large Wine",
-          "price": "£5.60",
+          "price": "£5.80",
           "unit": "250ml"
         },
         {
           "name": "Bottle",
-          "price": "£16.00"
+          "price": "£18.00"
         },
         {
           "name": "Port",
@@ -344,7 +344,7 @@
         },
         {
           "name": "Prosecco",
-          "price": "£5.00"
+          "price": "£5.10"
         },
         {
           "name": "PIMMs Jug",
