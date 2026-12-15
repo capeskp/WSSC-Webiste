@@ -12,43 +12,43 @@
         },
         {
           "name": "Carlsberg Lager",
-          "price": "£4.40",
+          "price": "£4.50",
           "unit": "Pint",
           "logo": "/assets/img/img-007-703e75d89e.png"
         },
         {
           "name": "Citra",
-          "price": "£4.40",
+          "price": "£4.50",
           "unit": "Pint",
           "logo": "/assets/img/img-008-a8d0c993bc.png"
         },
         {
           "name": "Cruzcampo",
-          "price": "£4.60",
+          "price": "£4.70",
           "unit": "Pint",
           "logo": "/assets/img/img-009-27afcbcdc0.png"
         },
         {
           "name": "Guinness",
-          "price": "£5.00",
+          "price": "£5.10",
           "unit": "Pint",
           "logo": "/assets/img/img-010-d588d8ca70.png"
         },
         {
           "name": "Hawkstone Cider",
-          "price": "£4.80",
+          "price": "£4.90",
           "unit": "Pint",
           "logo": "/assets/img/img-011-bb7099639f.png"
         },
         {
-          "name": "London Pride",
+          "name": "Brother Rabbit",
           "price": "£4.40",
           "unit": "Pint",
-          "logo": "/assets/img/img-012-3a559147a6.png"
+          "logo": "/assets/img/brother-rabbit-transparent.png"
         },
         {
           "name": "Neck Oil",
-          "price": "£5.00",
+          "price": "£5.10",
           "unit": "Pint",
           "logo": "/assets/img/img-013-000291464a.png"
         },
@@ -60,7 +60,7 @@
         },
         {
           "name": "Pilfer Peach Lager",
-          "price": "£4.40",
+          "price": "£4.50",
           "unit": "Pint",
           "logo": "/assets/img/img-015-531ac6efc6.png"
         },
