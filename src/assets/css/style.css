@@ -1464,3 +1464,4 @@ section[id]{scroll-margin-top:150px;}
 .dir-form .dir-check input{width:auto; margin-top:4px; flex-shrink:0;}
 .dir-page footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
 :root[data-season="christmas"] .dir-disclaimer{background:rgba(242,193,78,.12);}
+:root[data-season="christmas"] .kotf{background:var(--paper);}
