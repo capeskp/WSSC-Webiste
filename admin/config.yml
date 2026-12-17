@@ -117,7 +117,16 @@ collections:
               - { label: "Stripe payment link", name: "paymentLink", widget: "string", required: false, hint: "Starts https://donate.stripe.com/ or https://buy.stripe.com/", pattern: ["^$|^https://(donate|buy)\\.stripe\\.com/.+", "Must be a Stripe payment link"] }
               - { label: "Stripe payment link ID", name: "linkId", widget: "string", required: false, hint: "Starts plink_ (from Stripe). Needed for this charity's own total.", pattern: ["^$|^plink_[A-Za-z0-9]+$", "Starts plink_"] }
               - { label: "Button text", name: "buttonText", widget: "string" }
-              - { label: "Raised at the club (£)", name: "offline", widget: "number", value_type: "float", min: 0, required: false, hint: "Raffle, bucket and other cash for this charity. Added to the website totals." }
+              - label: "Donations given at the club"
+                name: "gifts"
+                widget: "list"
+                required: false
+                summary: "£{{amount}} from {{from}}"
+                hint: "One line per source, e.g. the Coffee Club or the meat hamper raffle. Use the same wording for both charities so the website adds them together."
+                fields:
+                  - { label: "From", name: "from", widget: "string", hint: "Shown as '£200 from ...', e.g. the Coffee Club" }
+                  - { label: "Amount for this charity (£)", name: "amount", widget: "number", value_type: "float", min: 0 }
+              - { label: "Other cash raised at the club (£)", name: "offline", widget: "number", value_type: "float", min: 0, required: false, hint: "Bucket and other cash with no named source. Shown as 'raised at the club'." }
 
   - name: "site"
     label: "Site settings (nav, hero)"

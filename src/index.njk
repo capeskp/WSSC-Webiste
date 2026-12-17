@@ -121,7 +121,7 @@
       {% endif %}
       <div class="donate-causes">
         {% for c in donations.charities %}{% if c.paymentLink %}
-        <div class="donate-cause" data-link-id="{{ c.linkId }}" data-offline="{{ c.offline or 0 }}">
+        <div class="donate-cause" data-link-id="{{ c.linkId }}" data-offline="{{ c.offline or 0 }}" data-gifts="{{ (c.gifts or []) | dump }}">
           <h3>{{ c.name }}</h3>
           <p class="donate-blurb">{{ c.blurb }}</p>
           {% if c.regNo %}<p class="donate-reg">Registered charity no. {{ c.regNo }}</p>{% endif %}
@@ -142,7 +142,14 @@
   var target=parseFloat(box.getAttribute('data-target'))||0;
   var fmt=function(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
   var causes=[].slice.call(document.querySelectorAll('.donate-cause'));
-  var offline=causes.reduce(function(sum,el){return sum+(parseFloat(el.getAttribute('data-offline'))||0)},0);
+  var gifts=function(el){try{return JSON.parse(el.getAttribute('data-gifts')||'[]')||[]}catch(e){return []}};
+  var causeOff=function(el){return (parseFloat(el.getAttribute('data-offline'))||0)+gifts(el).reduce(function(s,g){return s+(parseFloat(g.amount)||0)},0)};
+  var sources=[], bySource={}, cash=0;
+  causes.forEach(function(el){
+    cash+=parseFloat(el.getAttribute('data-offline'))||0;
+    gifts(el).forEach(function(g){var k=(g.from||'').trim(), a=parseFloat(g.amount)||0; if(!k||!a) return; if(!(k in bySource)){bySource[k]=0;sources.push(k)} bySource[k]+=a});
+  });
+  var offline=causes.reduce(function(sum,el){return sum+causeOff(el)},0);
   function show(d){
     var online=d?d.total:0, count=d?d.count:0, total=online+offline;
     document.getElementById('donateRaised').textContent=fmt(total);
@@ -152,12 +159,14 @@
     document.getElementById('donateBar').setAttribute('aria-valuenow',total);
     var parts=[];
     if(count) parts.push(count+' online donation'+(count===1?'':'s'));
-    if(offline) parts.push(fmt(offline)+' raised at the club');
-    document.getElementById('donateCount').textContent = !parts.length ? 'Be the first to donate!' : count ? ('from '+parts.join(' and ')+' – thank you!') : (parts[0]+' – thank you!');
+    sources.forEach(function(k){parts.push(fmt(bySource[k])+' from '+k)});
+    if(cash) parts.push(fmt(cash)+' raised at the club');
+    var list=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:(parts[0]||'');
+    document.getElementById('donateCount').textContent = !parts.length ? 'Be the first to donate!' : (count?'from ':'')+list+' – thank you!';
     box.hidden=false;
     causes.forEach(function(el){
       var l=d && d.links && d.links[el.getAttribute('data-link-id')];
-      var off=parseFloat(el.getAttribute('data-offline'))||0;
+      var off=causeOff(el);
       if(!l && !off) return;
       var t=el.querySelector('.donate-cause-total'); t.querySelector('strong').textContent=fmt((l?l.total:0)+off); t.hidden=false;
     });
