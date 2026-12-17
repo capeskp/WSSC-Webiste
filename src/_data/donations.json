@@ -15,10 +15,10 @@
       "paymentLink": "https://donate.stripe.com/4gMbJ17236fZcka7iU5Rm00",
       "linkId": "plink_1Uk6mvGkFbgCerYQ31G8lqYT",
       "buttonText": "Donate to the Foodbank",
-      "offline": 0,
+      "offline": "",
       "gifts": [
         {
-          "from": "the Coffee Club",
+          "from": "The Coffee Club",
           "amount": 100
         }
       ]
@@ -30,10 +30,10 @@
       "paymentLink": "https://donate.stripe.com/fZu4gz5XZ5bV1Fw5aM5Rm01",
       "linkId": "plink_1Uk6tfGkFbgCerYQAeZKW3H1",
       "buttonText": "Donate to Rudham Ward",
-      "offline": 0,
+      "offline": "",
       "gifts": [
         {
-          "from": "the Coffee Club",
+          "from": "The Coffee Club",
           "amount": 100
         }
       ]
