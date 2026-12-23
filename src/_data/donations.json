@@ -20,6 +20,10 @@
         {
           "from": "The Coffee Club",
           "amount": 100
+        },
+        {
+          "from": "The meat hamper raffle",
+          "amount": 95
         }
       ]
     },
@@ -35,6 +39,10 @@
         {
           "from": "The Coffee Club",
           "amount": 100
+        },
+        {
+          "from": "The meat hamper raffle",
+          "amount": 95
         }
       ]
     }
