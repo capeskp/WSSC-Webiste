@@ -234,7 +234,7 @@
         {% if raffle.prize %}<p class="kotf-jackpot"><span>Win</span><strong class="raffle-prize">{{ raffle.prize }}</strong></p>{% endif %}
         {% if raffle.prizeDetail %}<p class="raffle-detail">{{ raffle.prizeDetail }}</p>{% endif %}
         <p class="kotf-meta">{% if raffle.ticketPrice %}<span><b>Tickets:</b> {{ raffle.ticketPrice }}</span>{% endif %}{% if raffle.drawWhen %}<span><b>Draw:</b> {{ raffle.drawWhen }}</span>{% endif %}</p>
-        <p class="raffle-detail">{{ raffle.charityNote }}</p>
+        {% if raffle.charityNote %}<p class="raffle-detail">{{ raffle.charityNote }}</p>{% endif %}
         <p class="kotf-small">{{ raffle.smallPrint }}</p>
       </div>
     </div>

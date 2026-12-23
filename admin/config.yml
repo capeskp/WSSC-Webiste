@@ -71,7 +71,7 @@ collections:
           - { label: "Prize photo", name: "image", widget: "image", required: false }
           - { label: "Ticket price", name: "ticketPrice", widget: "string", required: false, hint: "e.g. £1 each or 6 for £5" }
           - { label: "Draw day and time", name: "drawWhen", widget: "string", required: false, hint: "e.g. Saturday 20 December at 9pm" }
-          - { label: "Where the money goes", name: "charityNote", widget: "text" }
+          - { label: "Where the money goes", name: "charityNote", widget: "text", required: false }
           - { label: "Small print", name: "smallPrint", widget: "text" }
 
   - name: "keysFortune"

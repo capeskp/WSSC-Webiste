@@ -2,10 +2,10 @@
   "enabled": true,
   "title": "Meat Hamper Raffle: won by Jimmy Brookes",
   "prize": "",
-  "prizeDetail": "Our £100 Meat Hamper was drawn on Wednesday 23 December and won by Jimmy Brookes. Congratulations, Jimmy! All meat kindly provided by J.W. Sargeant. The next meat raffle will be on Saturday 30 January, with a selection of meat to be won.",
-  "image": "/assets/img/meat-raffle-winner.png",
+  "prizeDetail": "Our £100 Meat Hamper was drawn on Wednesday 23 December and won by Jimmy Brookes. Congratulations, Jimmy! All meat purchased from J.W. Sargeant. The next meat raffle will be on Saturday 30 January, with a selection of meat to be won.",
+  "image": "/assets/img/meat-raffle-winner-2.png",
   "ticketPrice": "",
   "drawWhen": "",
-  "charityNote": "Every penny raised goes to our Christmas appeal for King's Lynn Foodbank and Rudham Ward at the Queen Elizabeth Hospital.",
+  "charityNote": "",
   "smallPrint": "The draw took place at the club."
 }
