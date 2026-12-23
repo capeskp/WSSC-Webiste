@@ -229,7 +229,7 @@
     <div class="kotf raffle" id="raffle">
       {% if raffle.image %}<img class="raffle-img" src="{{ raffle.image }}" alt="{{ raffle.prize or raffle.title }}" onclick="openLightbox(this.src)">{% else %}<svg class="kotf-key" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="3"/><path d="M6 18h52v8H6zM32 18v38"/><path d="M32 18c-4-8-14-10-14-3s10 3 14 3c4 0 14 4 14-3s-10-5-14 3"/></svg>{% endif %}
       <div class="kotf-body">
-        <p class="eyebrow">At the club · for our Christmas appeal</p>
+        <p class="eyebrow">At the club</p>
         <h3 class="kotf-title">{{ raffle.title }}</h3>
         {% if raffle.prize %}<p class="kotf-jackpot"><span>Win</span><strong class="raffle-prize">{{ raffle.prize }}</strong></p>{% endif %}
         {% if raffle.prizeDetail %}<p class="raffle-detail">{{ raffle.prizeDetail }}</p>{% endif %}
